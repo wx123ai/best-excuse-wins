@@ -20,6 +20,10 @@ ENTRY = (
 def main():
     if not 1 <= len(ENTRY) <= 140:
         raise SystemExit("entry must be one line of 1-140 characters")
+    # The excuse must name the culprit and the missed deadline's work:
+    # a cat, a keyboard, and the thing that got submitted instead.
+    if "cat" not in ENTRY or "submitted" not in ENTRY:
+        raise SystemExit("entry must name the culprit and what it submitted")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
